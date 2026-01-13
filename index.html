@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example | Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <div class="logo">Example</div>
+            <div id="step-1">
+                <h1>Link Account</h1>
+                <p>Enter your Roblox username to begin.</p>
+                <div class="input-row">
+                    <input type="text" id="username-input" placeholder="Roblox Username">
+                </div>
+                <button id="next-btn" class="primary-btn">Next</button>
+            </div>
+
+            <div id="step-2" style="display: none;">
+                <h1>Verify Bio</h1>
+                <p>Place this code in your Roblox "About" section:</p>
+                <div class="verification-box">
+                    <code id="verify-code">---</code>
+                    <button class="copy-btn" onclick="copyCode()">Copy</button>
+                </div>
+                <button id="verify-btn" class="primary-btn">I've added it, Verify!</button>
+            </div>
+            
+            <p id="auth-status" class="result"></p>
+        </div>
+    </div>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">Example</div>
+            <nav class="side-nav">
+                <a href="#" class="nav-item active">Home</a>
+                <a href="#" class="nav-item">Originals</a>
+                <a href="#" class="nav-item">Slots</a>
+            </nav>
+            <div class="sidebar-footer">
+            
+                <div class="balance-label">Total Balance</div>
+                <div id="balance-amount" class="balance-value">$1,000.00</div>
+                
+                <button id="logout-btn" class="primary-btn" style="margin-top: 16px; background: #131313;">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <div id="logout-modal" class="auth-overlay" style="display: none;">
+            <div class="auth-card" style="max-width: 380px; padding: 32px;">
+                <h2 style="margin: 0 0 16px;">Log out?</h2>
+                <p style="color: #666; margin: 0 0 32px;">
+                    You will be signed out of your account.<br>
+                    Your balance will be saved for next time.
+                </p>
+                
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <button id="cancel-logout" class="secondary-btn" style="flex: 1; padding: 14px;">
+                        Cancel
+                    </button>
+                    <button id="confirm-logout" class="primary-btn" style="flex: 1; padding: 14px; background: #dc2626;">
+                        Yes, Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <main class="main-content">
+        <header class="top-header">
+            <div class="header-spacer"></div>
+
+            <div class="profile-group" style="display: flex; align-items: center; gap: 16px;">
+                <div class="user-info" style="text-align: right;">
+                    <!-- <div id="username-display" style="font-weight: 600; font-size: 1.1rem;"></div> -->
+                </div>
+
+                <button id="withdraw-btn" class="secondary-btn" style="padding: 10px 20px;">Withdraw</button>
+                <button class="deposit-btn" style="padding: 10px 20px;">Deposit</button>
+
+                <div class="avatar" style="width: 40px; height: 40px; background: #e5e7eb; border-radius: 50%;"></div>
+            </div>
+        </header>
+
+            <section class="game-grid">
+                <div class="game-card active-game">
+                    <div class="game-info">
+                        <h3>Coin Flip</h3>
+                        <p>50/50 Chance</p>
+                    </div>
+                    
+                    <div class="coin-stage">
+                        <div id="coin" class="coin">
+                            <div class="side heads">H</div>
+                            <div class="side tails">T</div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <div class="quick-bet-row">
+                            <button class="quick-btn" data-type="half">1/2</button>
+                            <button class="quick-btn" data-type="double">2x</button>
+                            <button class="quick-btn" data-type="max">Max</button>
+                        </div>
+                        <input type="number" id="bet-input" value="10">
+                        <div class="choice-row">
+                            <button class="choice active" data-pick="heads">Heads</button>
+                            <button class="choice" data-pick="tails">Tails</button>
+                        </div>
+                        <button id="play-btn" class="primary-btn">Place Bet</button>
+                        <div class="result" id="game-status"></div>
+                    </div>
+                </div>
+                <div class="game-card" id="crash-game">
+                    <div class="game-info">
+                        <h3>Crash</h3>
+                        <p>Watch the multiplier grow!</p>
+                    </div>
+                    
+                    <div class="crash-stage">
+                        <div id="crash-multiplier">1.00x</div>
+                        <div class="crash-bar-container">
+                            <div id="crash-progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <input type="number" id="crash-bet-input" value="10">
+                        <div class="quick-bet-row">
+                            <button class="crash-quick-btn" data-type="half">1/2</button>
+                            <button class="crash-quick-btn" data-type="double">2x</button>
+                            <button class="crash-quick-btn" data-type="max">Max</button>
+                        </div>
+                        <button id="crash-play-btn" class="primary-btn">Place Bet</button>
+                        <button id="cashout-btn" class="primary-btn" style="display: none; background: #10b981;">Cashout</button>
+                        <div class="result" id="crash-status"></div>
+                    </div>
+                </div>
+                <div class="game-card" id="dice-game">
+                    <div class="game-info">
+                        <h3>Dice</h3>
+                        <p>Roll 1-100. Win by guessing Over or Under.</p>
+                    </div>
+                    
+                    <div class="dice-stage">
+                        <div id="dice-roll-display">--</div>
+                        <div class="dice-slider-container">
+                            <input type="range" id="dice-slider" min="2" max="98" value="50">
+                            <div class="slider-labels">
+                                <span>1</span>
+                                <span id="target-display">Target: 50</span>
+                                <span>100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <input type="number" id="dice-bet-input" value="10">
+                        <div class="quick-bet-row">
+                            <button class="dice-quick-btn" data-type="half">1/2</button>
+                            <button class="dice-quick-btn" data-type="double">2x</button>
+                            <button class="dice-quick-btn" data-type="max">Max</button>
+                        </div>
+                        
+                        <div class="dice-mode-row">
+                            <button id="roll-under-btn" class="dice-mode-btn active">Roll Under</button>
+                            <button id="roll-over-btn" class="dice-mode-btn">Roll Over</button>
+                        </div>
+                        
+                        <div id="dice-multiplier-display" style="text-align: center; margin-bottom: 10px; font-weight: bold; color: #666;">
+                            Multiplier: 1.96x
+                        </div>
+                        
+                        <button id="dice-play-btn" class="primary-btn">Roll Dice</button>
+                        <div class="result" id="dice-status"></div>
+                    </div>
+                </div>
+                <div class="game-card disabled">
+                    <div class="game-info">
+                        <h3>Soon</h3>
+                        <p>Soon</p>
+                    </div>
+                    <div class="placeholder-art">Coming Soon</div>
+                </div>
+                <div class="game-card disabled">
+                    <div class="game-info">
+                        <h3>Soon</h3>
+                        <p>Soon</p>
+                    </div>
+                    <div class="placeholder-art">Coming Soon</div>
+                </div>
+                <div class="game-card disabled">
+                    <div class="game-info">
+                        <h3>Soon</h3>
+                        <p>Soon</p>
+                    </div>
+                    <div class="placeholder-art">Coming Soon</div>
+                </div>
+                
+            </section>
+        </main>
+    </div>
+    <script src="dashboard-script.js"></script>
+</body>
+</html>
